@@ -1,0 +1,3 @@
+- Every resource has an `owner = "platform"` tag.
+- Never open a port to 0.0.0.0/0.
+- After a change, run `terraform -chdir=infra test`.
