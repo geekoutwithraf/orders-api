@@ -7,7 +7,7 @@ BULK_PERCENT = 10
 
 
 def to_cents(price):
-    return int(price * 100)
+    return round(price * 100)
 
 
 def line_total(sku, quantity):
