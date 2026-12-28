@@ -27,6 +27,8 @@ def create_app(store=None):
                 return reply("400 Bad Request", {"error": "body must be JSON"})
             except InvalidOrder as err:
                 return reply("422 Unprocessable Content", {"error": str(err)})
+        if method == "GET" and path == "/v1/orders":
+            return reply("200 OK", {"orders": store.all()})
         if method == "GET" and path.startswith("/v1/orders/"):
             raw = path.removeprefix("/v1/orders/")
             order = store.get(int(raw)) if raw.isascii() and raw.isdigit() else None

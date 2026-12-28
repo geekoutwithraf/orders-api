@@ -31,6 +31,13 @@ def test_create_then_read_an_order(call):
     assert call("GET", f"/v1/orders/{order['id']}") == (200, order)
 
 
+def test_list_returns_every_order(call):
+    assert call("GET", "/v1/orders") == (200, {"orders": []})
+    _, first = call("POST", "/v1/orders", {"lines": [{"sku": "mug", "quantity": 2}]})
+    _, second = call("POST", "/v1/orders", {"lines": [{"sku": "tote", "quantity": 1}]})
+    assert call("GET", "/v1/orders") == (200, {"orders": [first, second]})
+
+
 @pytest.mark.parametrize("lines", [[], [{"sku": "nope", "quantity": 1}], [{"sku": "mug", "quantity": 0}]])
 def test_bad_orders_are_refused(call, lines):
     assert call("POST", "/v1/orders", {"lines": lines})[0] == 422

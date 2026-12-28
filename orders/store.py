@@ -33,3 +33,6 @@ class OrderStore:
 
     def get(self, order_id):
         return self._orders.get(order_id)
+
+    def all(self):
+        return list(self._orders.values())
